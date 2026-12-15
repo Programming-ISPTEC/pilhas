@@ -11,24 +11,34 @@ struct pilha{
     int tamanho;
 };
 
+Pilha pilha_criar(void)
+{
+    Pilha p = malloc(sizeof(*p));
+    if (p == NULL)
+        return NULL;
+    p->top = NULL;
+    p->tamanho = 0;
+    return p;
+}
+
 int pilha_vazia(Pilha p){
     return p == NULL || p->top == NULL;
 }
 
 Pilha ordenar(Pilha p1){
-    Pilha *aux = criar_pilha();
+    Pilha aux = pilha_criar();
 
     int valor;
-    while(!is_empty(p1)){
+    while(!pilha_vazia(p1)){
         valor = pop(p1);
-        if(is_empty(aux))
+        if(pilha_vazia(aux))
             aux = push(aux, valor);
         else {
-            while(!is_empty(aux) && peek(aux) > valor)
+            while(!pilha_vazia(aux) && peek(aux) > valor)
                 p1 = push(p1, pop(aux));
             aux = push(aux, valor);
         }
     }
-    libertar(&p1);
+    pilha_libertar(&p1);
     return aux;
 }
