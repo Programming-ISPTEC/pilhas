@@ -3,7 +3,7 @@
 
 typedef struct pilha *Pilha;
 
-Pilha criar_pilha(void);
+Pilha pilha_criar(void);
 
 Pilha push(Pilha p, int n);
 
@@ -13,7 +13,7 @@ int peek(Pilha p);
 
 int pilha_vazia(Pilha p);
 
-void libertar(Pilha *p);
+void pilha_libertar(Pilha *p);
 
 Pilha ordenar(Pilha p1);
 
