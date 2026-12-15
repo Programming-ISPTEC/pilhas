@@ -11,10 +11,10 @@ int pop(Pilha p);
 
 int peek(Pilha p);
 
-int is_empty(Pilha p);
+int pilha_vazia(Pilha p);
 
 void libertar(Pilha *p);
 
-Pilha ordenar(Pilha *p);
+Pilha ordenar(Pilha p1);
 
 #endif

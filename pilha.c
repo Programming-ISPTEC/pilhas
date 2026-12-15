@@ -1,4 +1,5 @@
 #include "pilha.h"
+#include <stdlib.h>
 
 typedef struct no {
     int valor;
@@ -10,24 +11,24 @@ struct pilha{
     int tamanho;
 };
 
-int is_empty(Pilha p){
-    return (!p || !p->top) ? 0 : 1;
+int pilha_vazia(Pilha p){
+    return p == NULL || p->top == NULL;
 }
 
-Pilha ordenar(Pilha *p){
+Pilha ordenar(Pilha p1){
     Pilha *aux = criar_pilha();
 
     int valor;
-    while(!is_empty(p)){
-        valor = pop(p);
+    while(!is_empty(p1)){
+        valor = pop(p1);
         if(is_empty(aux))
             aux = push(aux, valor);
         else {
             while(!is_empty(aux) && peek(aux) > valor)
-                p = push(p, pop(aux));
+                p1 = push(p1, pop(aux));
             aux = push(aux, valor);
         }
     }
-    libertar(&p);
+    libertar(&p1);
     return aux;
 }
