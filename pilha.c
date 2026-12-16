@@ -43,7 +43,7 @@ Pilha ordenar(Pilha p1){
     return aux;
 }
 
-int pop(Pilha p, int *valor){
+int pilha_pop(Pilha p, int *valor){
     if(p){
         if(p->top){
             No *aux = p->top;
@@ -56,7 +56,7 @@ int pop(Pilha p, int *valor){
     } else return PILHA_INVALIDA;
 }
 
-int peek(Pilha p, int *valor){
+int pilha_peek(Pilha p, int *valor){
     if(p->top){
         *valor = p->top->valor;
         return PILHA_OK;
