@@ -6,42 +6,36 @@ int main(){
     Pilha p = pilha_criar();
 
     if(p){
-        int op;
-        scanf("%d",op);
-
-        printf("\n=====MENU=====\n"); 
-        printf("\n1 - Inserir elementos\n");
-        printf("\n2 - Mostrar pilha\n");
-        printf("\n3 - Ordenar\n");
-        printf("\n0 - Sair\n");
 
         do{
+
+            printf("\n=====MENU=====\n"); 
+            printf("\n1 - Inserir elementos\n");
+            printf("\n2 - Mostrar pilha\n");
+            printf("\n3 - Ordenar\n");
+            printf("\n0 - Sair\n");
+
+            int op,n;
+            scanf("%d",&op);
+
             switch (op){
                 case 1:
-                    int n;
                     printf("Quantos elementos quer inserir: ");
                     scanf("%d",&n);
-                    while (n != 0){
+                    while (n > 0){
                         int v;
+                        scanf("%d",&v);
                         p = push(p,v);
                         n--;
                     }
                     break;
             
                 case 2:
-                    if(p->top != NULL){
-                        pilha_imprimir(p);
-                    } else {
-                        printf("A pilha está vazia!");
-                    }
+                    pilha_imprimir(p);
                     break;
 
                 case 3:
-                    if(p->top != NULL && p->top->prox != NULL){
-                        p = ordenar(p);
-                    } else {
-                        printf("A pilha está vazia ou tem apenas 1 elemento");
-                    }
+                    p = ordenar(p);
                     break;
                 
                 case 0:
@@ -55,6 +49,8 @@ int main(){
     } else {
         printf("Erro: A pilha não foi criada correctamente");
     }
+
+    pilha_libertar(&p);
 
     return 0;
 }
