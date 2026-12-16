@@ -20,6 +20,8 @@ int pilha_vazia(Pilha p);
 
 void pilha_libertar(Pilha *p);
 
+void pilha_imprimir(Pilha p);
+
 Pilha ordenar(Pilha p1);
 
 #endif
