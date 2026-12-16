@@ -43,6 +43,20 @@ Pilha ordenar(Pilha p1){
     return aux;
 }
 
+int pop(Pilha p){
+    if(!pilha_vazia(p)){
+        if (p->top == NULL) {printf("Pilha vazia");}
+        else{
+        No *aux = p->top;
+        int x = aux->valor;
+        p->top = aux->prox;
+        free(aux);
+        p->tamanho--;
+        return x;
+        }
+    } else printf("Erro na inicialização da pilha");
+}
+
 int peek(Pilha p){
     if (p->top){
         int x = p->top->valor;
