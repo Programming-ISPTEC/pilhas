@@ -13,6 +13,8 @@ int peek(Pilha p);
 
 int pilha_vazia(Pilha p);
 
+void pilha_imprimir(Pilha p);
+
 void pilha_libertar(Pilha *p);
 
 Pilha ordenar(Pilha p1);
