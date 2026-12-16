@@ -43,23 +43,22 @@ Pilha ordenar(Pilha p1){
     return aux;
 }
 
-int pop(Pilha p){
-    if(!pilha_vazia(p)){
-        if (p->top == NULL) {printf("Pilha vazia");}
-        else{
-        No *aux = p->top;
-        int x = aux->valor;
-        p->top = aux->prox;
-        free(aux);
-        p->tamanho--;
-        return x;
-        }
-    } else printf("Erro na inicialização da pilha");
+int pop(Pilha p, int *valor){
+    if(p){
+        if(p->top){
+            No *aux = p->top;
+            *valor = aux->valor;
+            p->top = aux->prox;
+            free(aux);
+            p->tamanho--;
+            return PILHA_OK;
+        } else return PILHA_VAZIA;
+    } else return PILHA_INVALIDA;
 }
 
-int peek(Pilha p){
-    if (p->top){
-        int x = p->top->valor;
-        return x;
-    } else printf("\nErro: O topo da lista está vazio.\n");
+int peek(Pilha p, int *valor){
+    if(p->top){
+        *valor = p->top->valor;
+        return PILHA_OK;
+    } else return PILHA_INVALIDA;
 }
