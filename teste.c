@@ -27,9 +27,6 @@ void testar_push(void) {
     printf("   [OK] Todos os testes de 'push' passaram!\n\n");
 }
 
-/* -------------------------------------------------------------
- * 2. TESTES DA FUNÇÃO: pilha_imprimir
- * ------------------------------------------------------------- */
 void testar_imprimir(void) {
     printf(">> 2. A testar 'pilha_imprimir'...\n");
 
