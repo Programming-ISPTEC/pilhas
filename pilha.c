@@ -42,3 +42,10 @@ Pilha ordenar(Pilha p1){
     pilha_libertar(&p1);
     return aux;
 }
+
+int peek(Pilha p){
+    if (p->top){
+        int x = p->top->valor;
+        return x;
+    } else printf("\nErro: O topo da lista está vazio.\n");
+}
