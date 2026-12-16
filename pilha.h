@@ -38,7 +38,7 @@ void pilha_imprimir(Pilha p);
 /* Liberta todos os nós e a própria pilha; põe *p a NULL. */
 void pilha_libertar(Pilha *p);
 
-/* Ordena a pilha por ordem crescente (topo = menor).
+/* Ordena a pilha por ordem crescente (topo = maior).
  * A pilha original é libertada; devolve a pilha ordenada (ou NULL se
  * não houver memória). */
 Pilha pilha_ordenar(Pilha p1);
