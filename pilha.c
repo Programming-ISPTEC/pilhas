@@ -89,3 +89,6 @@ void pilha_libertar(Pilha *p) {
     free(*p);
     *p = NULL;
 }
+
+int pop(Pilha p) { (void)p; return 0; }
+int peek(Pilha p) { (void)p; return 0; }
