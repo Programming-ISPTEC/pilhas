@@ -12,9 +12,9 @@ Pilha pilha_criar(void);
 
 Pilha push(Pilha p, int n);
 
-int pop(Pilha p, int *valor);
+int pilha_pop(Pilha p, int *valor);
 
-int peek(Pilha p, int *valor);
+int pilha_peek(Pilha p, int *valor);
 
 int pilha_vazia(Pilha p);
 
