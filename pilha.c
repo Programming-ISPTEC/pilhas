@@ -24,20 +24,21 @@ Pilha pilha_criar(void)
     return p;
 }
 
-Pilha push(Pilha p, int n) {
+int pilha_push(Pilha p, int valor)
+{
     if (p == NULL)
-        return NULL;
+        return PILHA_INVALIDA;
 
     No *novo = malloc(sizeof(No));
     if (novo == NULL)
-        return NULL;
+        return PILHA_SEM_MEMORIA;
 
-    novo->valor = n;
+    novo->valor = valor;
     novo->prox = p->top;
     p->top = novo;
     p->tamanho++;
 
-    return p;
+    return PILHA_OK;
 }
 
 void pilha_imprimir(Pilha p) {
@@ -57,13 +58,17 @@ void pilha_imprimir(Pilha p) {
     printf(" -> Base\n");
 }
 
+int pilha_tamanho(Pilha p)
+{
+    return p ? p->tamanho : 0;
+}
 
 int pilha_vazia(Pilha p){
     return p == NULL || p->top == NULL;
 }
 
 int pilha_pop(Pilha p, int *valor){
-    if(p){
+    if(p && valor != NULL){
         if(p->top){
             No *aux = p->top;
             *valor = aux->valor;
@@ -76,12 +81,13 @@ int pilha_pop(Pilha p, int *valor){
 }
 
 int pilha_peek(Pilha p, int *valor){
-    if(p){
+    if (p && valor != NULL){
         if(p->top){
             *valor = p->top->valor;
             return PILHA_OK;
         } else return PILHA_VAZIA;
-    } else return PILHA_INVALIDA;
+    }
+    return PILHA_INVALIDA;
 }
 
 void pilha_libertar(Pilha *p) {
@@ -97,9 +103,7 @@ void pilha_libertar(Pilha *p) {
     *p = NULL;
 }
 
-Pilha ordenar(Pilha p1){
-    Pilha aux = pilha_criar();
-
+Pilha pilha_ordenar(Pilha p1){
     Pilha aux = pilha_criar(); /* 1) pilha auxiliar */
     if (aux == NULL)
         return NULL;
