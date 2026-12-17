@@ -1,0 +1,37 @@
+# ===============================
+# Configurações do VS Code e IDEs
+# ===============================
+.vscode/
+.vscode/*
+.idea/
+
+# ===============================
+# Executáveis (Windows / Linux / Mac)
+# ===============================
+*.exe
+*.out
+*.app
+teste_pilha.exe
+programa.exe
+teste_pilha
+programa
+
+# ===============================
+# Ficheiros compilados / Objetos
+# ===============================
+*.o
+*.obj
+*.gch
+
+# ===============================
+# Ficheiros temporários do Code Runner
+# ===============================
+tempCodeRunnerFile.c
+tempCodeRunnerFile.*
+
+# ===============================
+# Ficheiros do Sistema Operacional
+# ===============================
+Thumbs.db
+Desktop.ini
+.DS_Store

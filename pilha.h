@@ -7,6 +7,11 @@
 #define PILHA_SEM_MEMORIA -2
 #define PILHA_INVALIDA -3 /* ponteiro NULL */
 
+#define PILHA_OK 0
+#define PILHA_VAZIA -1
+#define PILHA_SEM_MEMORIA -2
+#define PILHA_INVALIDA -3 
+
 typedef struct pilha *Pilha;
 
 /* Cria uma pilha vazia. Devolve NULL se não houver memória. */
