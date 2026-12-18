@@ -57,9 +57,9 @@ int main(){
             printf("Quantos valores (1 a 1000)? : ");
             scanf("%d", &n);
             int val = numAleatorios(p,n);
-            if(val == PILHA_INVALIDA) {printf("Digite um numero no intervalo de 1 a 1000");}
-            else if(val == PILHA_OK) {printf("Valores inseridos com sucesso");}
-            else {printf("Erro na inserção de valores");}
+            if(val == PILHA_INVALIDA) {printf("[Digite um numero no intervalo de 1 a 1000]");}
+            else if(val == PILHA_OK) {printf("[Valores inseridos com sucesso]");}
+            else {printf("[Erro na inserção de valores]");}
             break;
         case 0:
             printf("Adeus...");
