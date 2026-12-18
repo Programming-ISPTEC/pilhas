@@ -3,6 +3,15 @@
 #include <time.h>
 #include "pilha.h"
 
+int numAleatorios(Pilha p, int n){
+    if((n < 1) || (n > 1000)) return PILHA_INVALIDA;
+    for(int i=0;i<n;i++){
+        int j = pilha_push(p, rand() % 1000 + 1); 
+        if(j != PILHA_OK) return j;
+    }
+    return PILHA_OK;
+}
+
 int main(){
     Pilha p = pilha_criar();
     if (p == NULL) {
