@@ -3,14 +3,24 @@
 #include <time.h>
 #include "pilha.h"
 
+int numAleatorios(Pilha p, int n){
+
+    srand((unsigned)time(NULL));
+    
+    if((n < 1) || (n > 1000)) return PILHA_INVALIDA;
+    for(int i=0;i<n;i++){
+        int j = pilha_push(p, rand() % 1000 + 1); 
+        if(j != PILHA_OK) return j;
+    }
+    return PILHA_OK;
+}
+
 int main(){
     Pilha p = pilha_criar();
     if (p == NULL) {
         printf("Erro: A pilha não foi criada correctamente.\n");
         return 1;
     }
-
-    srand((unsigned)time(NULL));
 
     int op = -1, valor;
     do {
@@ -56,13 +66,10 @@ int main(){
         case 5:
             printf("Quantos valores (1 a 1000)? : ");
             scanf("%d", &n);
-            if ((n < 1) || (n > 1000)){
-                printf("Erro: indique um número entre 1 e 1000.\n");
-                break;
-            }
-            for (int i = 0; i < n; i++)
-                if (pilha_push(p, rand() % 100) != PILHA_OK) break;
-            printf("%d valores empilhados (0 a 99).\n", n);
+            int val = numAleatorios(p,n);
+            if(val == PILHA_INVALIDA) {printf("[Digite um numero no intervalo de 1 a 1000]");}
+            else if(val == PILHA_OK) {printf("[Valores inseridos com sucesso]");}
+            else {printf("[Erro na inserção de valores]");}
             break;
         case 0:
             printf("Adeus...");
