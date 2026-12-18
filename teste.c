@@ -3,104 +3,109 @@
 #include <assert.h>
 #include "pilha.h"
 
-void testar_push(void) {
-    printf(">> 1. A testar 'push'...\n");
+void testar_push_e_pop(void) {
+    printf(">> 1. A testar 'pilha_push' e 'pilha_pop'...\n");
 
     Pilha p = pilha_criar();
     assert(p != NULL);
-    assert(pilha_vazia(p)); // Começa vazia
+    assert(pilha_vazia(p));
+    assert(pilha_tamanho(p) == 0);
 
-    // Caso Limite 1: Inserir numa pilha vazia (primeiro elemento)
-    p = push(p, 10);
-    assert(p != NULL);
-    assert(!pilha_vazia(p)); // Já não está vazia
+    // Caso Limite: pop e peek em pilha vazia
+    int valor = 0;
+    assert(pilha_pop(p, &valor) == PILHA_VAZIA);
+    assert(pilha_peek(p, &valor) == PILHA_VAZIA);
 
-    // Inserir múltiplos elementos
-    p = push(p, 20);
-    p = push(p, 30);
+    // Inserir elementos (deve retornar PILHA_OK)
+    assert(pilha_push(p, 10) == PILHA_OK);
+    assert(pilha_push(p, 20) == PILHA_OK);
+    assert(pilha_push(p, 30) == PILHA_OK);
+    assert(pilha_tamanho(p) == 3);
     assert(!pilha_vazia(p));
 
-    // Caso Limite 2: Passar pilha nula (deve proteger e retornar NULL)
-    assert(push(NULL, 99) == NULL);
+    // Testar LIFO com pop
+    assert(pilha_pop(p, &valor) == PILHA_OK && valor == 30);
+    assert(pilha_pop(p, &valor) == PILHA_OK && valor == 20);
+    assert(pilha_pop(p, &valor) == PILHA_OK && valor == 10);
+    assert(pilha_vazia(p));
+
+    // Caso Limite: argumentos nulos
+    assert(pilha_push(NULL, 10) == PILHA_INVALIDA);
+    assert(pilha_pop(NULL, &valor) == PILHA_INVALIDA);
 
     pilha_libertar(&p);
-    printf("   [OK] Todos os testes de 'push' passaram!\n\n");
+    printf("   [OK] Testes de push e pop passaram com sucesso!\n\n");
 }
 
 void testar_imprimir(void) {
     printf(">> 2. A testar 'pilha_imprimir'...\n");
 
     Pilha p = pilha_criar();
+    printf("   -> ");
+    pilha_imprimir(p); // Deve imprimir [Pilha vazia]
 
-    // Caso Limite 1: Imprimir pilha vazia
-    printf("   -> Pilha vazia: ");
-    pilha_imprimir(p);
-
-    // Caso Limite 2: Imprimir pilha com 1 elemento
-    p = push(p, 100);
-    printf("   -> Com 1 elemento: ");
-    pilha_imprimir(p);
-
-    // Caso Normal: Imprimir com múltiplos elementos
-    p = push(p, 200);
-    p = push(p, 300);
-    printf("   -> Com 3 elementos (Topo deve ser 300): ");
-    pilha_imprimir(p);
-
-    // Caso Limite 3: Passar ponteiro nulo (não deve dar erro/crash)
-    printf("   -> Passando NULL: ");
-    pilha_imprimir(NULL);
+    pilha_push(p, 100);
+    pilha_push(p, 200);
+    printf("   -> ");
+    pilha_imprimir(p); // Topo -> [200] -> [100] -> Base
 
     pilha_libertar(&p);
-    printf("   [OK] Testes visuais de 'pilha_imprimir' concluidos!\n\n");
+    printf("   [OK] Testes de impressao concluidos!\n\n");
 }
 
 void testar_libertar(void) {
     printf(">> 3. A testar 'pilha_libertar'...\n");
 
-    // Caso Limite 1: Ponteiro já nulo (seguro contra crash)
-    Pilha p_nula = NULL;
-    pilha_libertar(&p_nula);
-    pilha_libertar(NULL);
-
-    // Caso Limite 2: Libertar pilha vazia
-    Pilha p_vazia = pilha_criar();
-    assert(pilha_vazia(p_vazia));
-    pilha_libertar(&p_vazia);
-    assert(p_vazia == NULL); // O ponteiro tem de ficar a NULL
-
-    // Caso Limite 3: Libertar pilha com 1 elemento
-    Pilha p_um = pilha_criar();
-    p_um = push(p_um, 50);
-    pilha_libertar(&p_um);
-    assert(p_um == NULL);
-
-    // Caso Normal: Libertar pilha com vários elementos
     Pilha p = pilha_criar();
-    p = push(p, 1);
-    p = push(p, 2);
-    p = push(p, 3);
-    p = push(p, 4);
-    assert(!pilha_vazia(p));
+    pilha_push(p, 1);
+    pilha_push(p, 2);
 
     pilha_libertar(&p);
-    assert(p == NULL); // Confirma que foi libertada e colocada a NULL
+    assert(p == NULL); // Deve anular o ponteiro
 
-    printf("   [OK] Todos os testes de 'pilha_libertar' passaram!\n\n");
+    // Chamar de novo com NULL deve ser seguro
+    pilha_libertar(&p);
+    pilha_libertar(NULL);
+
+    printf("   [OK] Teste de libertacao passou com sucesso!\n\n");
 }
 
+void testar_ordenar(void) {
+    printf(">> 4. A testar 'pilha_ordenar'...\n");
+
+    Pilha p = pilha_criar();
+    pilha_push(p, 25);
+    pilha_push(p, 10);
+    pilha_push(p, 50);
+    pilha_push(p, 5);
+
+    // Ordenar (maior no topo, menor na base: 50 -> 25 -> 10 -> 5)
+    p = pilha_ordenar(p);
+    assert(p != NULL);
+
+    int valor;
+    assert(pilha_pop(p, &valor) == PILHA_OK && valor == 50);
+    assert(pilha_pop(p, &valor) == PILHA_OK && valor == 25);
+    assert(pilha_pop(p, &valor) == PILHA_OK && valor == 10);
+    assert(pilha_pop(p, &valor) == PILHA_OK && valor == 5);
+    assert(pilha_vazia(p));
+
+    pilha_libertar(&p);
+    printf("   [OK] Teste de ordenacao passou com sucesso!\n\n");
+}
 
 int main(void) {
     printf("====================================================\n");
-    printf("       TESTES DAS MINHAS FUNÇÕES (ELEMENTO B)       \n");
+    printf("     BATERIA DE TESTES AUTOMATIZADOS (TAD PILHA)     \n");
     printf("====================================================\n\n");
 
-    testar_push();
+    testar_push_e_pop();
     testar_imprimir();
     testar_libertar();
+    testar_ordenar();
 
     printf("====================================================\n");
-    printf(" PARABÉNS: Todas as tuas funções passaram a 100%%!  \n");
+    printf(" PARABÉNS: Todos os testes passaram a 100%%!       \n");
     printf("====================================================\n");
 
     return 0;
