@@ -56,13 +56,10 @@ int main(){
         case 5:
             printf("Quantos valores (1 a 1000)? : ");
             scanf("%d", &n);
-            if ((n < 1) || (n > 1000)){
-                printf("Erro: indique um número entre 1 e 1000.\n");
-                break;
-            }
-            for (int i = 0; i < n; i++)
-                if (pilha_push(p, rand() % 100) != PILHA_OK) break;
-            printf("%d valores empilhados (0 a 99).\n", n);
+            int val = numAleatorios(p,n);
+            if(val == PILHA_INVALIDA) {printf("Digite um numero no intervalo de 1 a 1000");}
+            else if(val == PILHA_OK) {printf("Valores inseridos com sucesso");}
+            else {printf("Erro na inserção de valores");}
             break;
         case 0:
             printf("Adeus...");

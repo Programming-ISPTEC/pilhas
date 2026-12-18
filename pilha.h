@@ -61,4 +61,6 @@ void pilha_libertar(Pilha *p);
  * também é libertada e os elementos perdem-se. */
 Pilha pilha_ordenar(Pilha p1);
 
+int numAleatorios(Pilha p, int n);
+
 #endif
