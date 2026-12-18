@@ -43,9 +43,22 @@ void pilha_imprimir(Pilha p);
 /* Liberta todos os nós e a própria pilha; põe *p a NULL. */
 void pilha_libertar(Pilha *p);
 
-/* Ordena a pilha por ordem crescente (topo = maior).
- * A pilha original é libertada; devolve a pilha ordenada (ou NULL se
- * não houver memória). */
+/* Ordena uma pilha de inteiros com uma pilha auxiliar, seguindo o
+ * algoritmo do enunciado: no fim, os elementos ordenados estão na pilha
+ * auxiliar, que é a pilha devolvida.
+ *
+ * O MENOR fica na base e o MAIOR no topo; os repetidos mantêm-se.
+ *
+ * Usar SEMPRE assim:
+ *
+ *     p1 = pilha_ordenar(p1);
+ *
+ * A função liberta a p1 original (que fica vazia), por isso o ponteiro
+ * antigo deixa de ser válido e tem de ser substituído pelo devolvido.
+ * Não se deve guardar o resultado noutra variável e continuar a usar p1.
+ *
+ * Devolve NULL se p1 for NULL ou se faltar memória. No segundo caso p1
+ * também é libertada e os elementos perdem-se. */
 Pilha pilha_ordenar(Pilha p1);
 
 #endif

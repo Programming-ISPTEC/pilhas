@@ -104,43 +104,42 @@ void pilha_libertar(Pilha *p) {
 }
 
 Pilha pilha_ordenar(Pilha p1){
-    Pilha aux = pilha_criar(); /* 1) pilha auxiliar */
-    if (aux == NULL)
+    if (p1 == NULL)
         return NULL;
+
+    Pilha aux = pilha_criar(); /* c) cria a pilha auxiliar */
+    if (aux == NULL)
+        goto erro;
 
     int x, topo;
 
-    while (!pilha_vazia(p1))
-    { /* 2) enquanto p1 tiver elementos */
-        /* Remover o elemento do topo de p1. */
-        pilha_pop(p1, &x);
+    while (!pilha_vazia(p1)) {                      
+        /* d) enquanto p1 tiver elementos, */
+        pilha_pop(p1, &x); /*    remove x de p1               */
 
-        /* 3) Enquanto o topo da auxiliar for MAIOR que x, devolve-o a p1.
-         *    Se a auxiliar estiver vazia, peek devolve PILHA_VAZIA
-         *    e o ciclo não arranca: x entra logo na auxiliar. */
+        /* e) se a auxiliar não estiver vazia, compara o topo dela com x;
+         *    enquanto o topo for MAIOR que x, remove-o da auxiliar e
+         *    insere-o em p1. Com a auxiliar vazia, pilha_peek devolve
+         *    PILHA_VAZIA e o ciclo não arranca: x entra logo na auxiliar. */
         while (pilha_peek(aux, &topo) == PILHA_OK && topo > x)
         {
             pilha_pop(aux, &topo);
-            /* push pode falhar por falta de memória. */
             if (pilha_push(p1, topo) != PILHA_OK)
                 goto erro;
         }
 
-        /* 4) O topo da auxiliar é <= x (ou está vazia): x pode entrar. */
-        /* push pode falhar por falta de memória. */
+        /* f) o topo da auxiliar já não é maior que x: insere x na auxiliar. */
         if (pilha_push(aux, x) != PILHA_OK)
             goto erro;
     }
 
-    /* 5) p1 está vazia; os elementos ordenados estão em aux.
-     *    Libertar a estrutura da p1 original (os nós já foram movidos). */
+    /* g) p1 ficou vazia e os elementos ordenados estão na auxiliar.
+     *    Libertamos p1, que já está vazia. */
     pilha_libertar(&p1);
     return aux;
 
 erro:
-    /* Limpeza em caso de falha de alocação: libertar as duas pilhas
-     * e devolver NULL. */
+    pilha_libertar(&aux); /* seguro se aux for NULL */
     pilha_libertar(&p1);
-    pilha_libertar(&aux);
     return NULL;
 }
