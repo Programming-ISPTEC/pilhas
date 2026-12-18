@@ -4,6 +4,9 @@
 #include "pilha.h"
 
 int numAleatorios(Pilha p, int n){
+
+    srand((unsigned)time(NULL));
+    
     if((n < 1) || (n > 1000)) return PILHA_INVALIDA;
     for(int i=0;i<n;i++){
         int j = pilha_push(p, rand() % 1000 + 1); 
@@ -18,8 +21,6 @@ int main(){
         printf("Erro: A pilha não foi criada correctamente.\n");
         return 1;
     }
-
-    srand((unsigned)time(NULL));
 
     int op = -1, valor;
     do {
