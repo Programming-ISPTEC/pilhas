@@ -1,25 +1,15 @@
-
 CC = gcc
-CFLAGS = -Wall -Wextra -std=c11 -g
+CFLAGS = -Wall -Wextra -pedantic -std=c11 -g
 
-TARGET = programa
-OBJ = main.o teste.o pilha.o
+all: pilha
 
-all: $(TARGET)
+pilha: main.c pilha.c pilha.h
+	$(CC) $(CFLAGS) -o pilha main.c pilha.c
 
-$(TARGET): $(OBJ)
-	$(CC) $(CFLAGS) -o $(TARGET) $(OBJ)
-
-main.o: main.c pilha.h
-	$(CC) $(CFLAGS) -c main.c
-
-teste.o: teste.c pilha.h
-	$(CC) $(CFLAGS) -c teste.c
-
-pilha.o: pilha.c pilha.h
-	$(CC) $(CFLAGS) -c pilha.c
+teste: teste.c pilha.c pilha.h
+	$(CC) $(CFLAGS) -o teste teste.c pilha.c
 
 clean:
-	rm -f $(OBJ) $(TARGET)
+	rm -f pilha teste
 
 .PHONY: all clean
